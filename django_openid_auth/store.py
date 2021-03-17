@@ -60,10 +60,14 @@ class DjangoOpenIDStore(OpenIDStore):
             if isinstance(association.secret, str) and PY3:
                 association.secret = association.secret.split("b'")[1].split("'")[0]
                 association.secret = bytes(association.secret, 'utf-8')
+            if PY3:
+                secret = base64.encodebytes(association.secret)
+            else:
+                secret = base64.encodestring(association.secret)
             assoc = Association(
                 server_url=server_url,
                 handle=association.handle,
-                secret=base64.encodestring(association.secret),
+                secret=secret,
                 issued=association.issued,
                 lifetime=association.lifetime,
                 assoc_type=association.assoc_type)
@@ -74,7 +78,11 @@ class DjangoOpenIDStore(OpenIDStore):
                 except Exception:
                     pass
                 assoc.secret = bytes(assoc.secret, 'utf-8')
-            assoc.secret = base64.encodestring(association.secret)
+            if PY3:
+                secret = base64.encodebytes(association.secret)
+            else:
+                secret = base64.encodestring(association.secret)
+            assoc.secret = secret
             assoc.issued = association.issued
             assoc.lifetime = association.lifetime
             assoc.assoc_type = association.assoc_type
