@@ -28,7 +28,7 @@
 
 from __future__ import unicode_literals
 
-from django.conf.urls import include, url
+from django.urls import include, re_path
 from django.http import HttpResponse
 
 
@@ -37,6 +37,6 @@ def get_user(request):
 
 
 urlpatterns = [
-    url(r'^getuser/$', get_user),
-    url(r'^openid/', include('django_openid_auth.urls')),
+    re_path(r'^getuser/$', get_user),
+    re_path(r'^openid/', include('django_openid_auth.urls')),
 ]

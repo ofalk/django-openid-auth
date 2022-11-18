@@ -29,7 +29,7 @@
 
 from __future__ import unicode_literals
 
-from django.conf.urls import url
+from django.urls import re_path
 
 from django_openid_auth.views import (
     login_begin,
@@ -39,7 +39,7 @@ from django_openid_auth.views import (
 
 
 urlpatterns = [
-    url(r'^login/$', login_begin, name='openid-login'),
-    url(r'^complete/$', login_complete, name='openid-complete'),
-    url(r'^logo.gif$', logo, name='openid-logo'),
+    re_path(r'^login/$', login_begin, name='openid-login'),
+    re_path(r'^complete/$', login_complete, name='openid-complete'),
+    re_path(r'^logo.gif$', logo, name='openid-logo'),
 ]

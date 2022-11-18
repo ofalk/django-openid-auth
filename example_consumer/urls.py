@@ -27,10 +27,7 @@
 # ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
-try:
-    from django.urls import path, include, url
-except ImportError:
-    from django.conf.urls import include, url
+from django.urls import path, include, re_path
 from django.contrib import admin
 from django.contrib.auth import logout
 
@@ -40,10 +37,10 @@ from example_consumer import views
 admin.autodiscover()
 
 urlpatterns = [
-    url(r'^$', views.index),
-    url(r'^openid/', include('django_openid_auth.urls')),
-    url(r'^logout/$', logout),
-    url(r'^private/$', views.require_authentication),
+    re_path(r'^$', views.index),
+    re_path(r'^openid/', include('django_openid_auth.urls')),
+    re_path(r'^logout/$', logout),
+    re_path(r'^private/$', views.require_authentication),
 ]
 
 try:

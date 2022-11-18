@@ -32,6 +32,5 @@ from __future__ import unicode_literals
 import django.dispatch
 
 
-openid_login_complete = django.dispatch.Signal(providing_args=[
-    'request', 'openid_response'])
-openid_duplicate_username = django.dispatch.Signal(providing_args=['username'])
+openid_login_complete = django.dispatch.Signal()
+openid_duplicate_username = django.dispatch.Signal()

@@ -29,12 +29,7 @@
 
 from __future__ import unicode_literals
 
-import cgi
-
-try:
-    from urllib.parse import parse_qs
-except ImportError:
-    from urlparse import parse_qs
+import urllib
 
 from django.conf import settings
 from django.contrib.auth.models import User, Group, Permission
@@ -114,9 +109,9 @@ class StubOpenIDProvider(HTTPFetcher):
             # Gather query parameters
             query = {}
             if '?' in url:
-                query.update(cgi.parse_qsl(url.split('?', 1)[1]))
+                query.update(urllib.parse.parse_qsl(url.split('?', 1)[1]))
             if body is not None:
-                query.update(cgi.parse_qsl(body))
+                query.update(urllib.parse.parse_qsl(body))
             self.last_request = self.server.decodeRequest(query)
 
             # The browser based requests should not be handled through
@@ -226,7 +221,7 @@ class RelyingPartyTests(TestCase):
             'http://testserver/openid/complete/'))
         return self.client.get(
             reverse('openid-complete'),
-            dict(cgi.parse_qsl(redirect_to.split('?', 1)[1])))
+            dict(urllib.parse.parse_qsl(redirect_to.split('?', 1)[1])))
 
     def test_login(self):
         user = User.objects.create_user('someuser', 'someone@example.com')
@@ -438,7 +433,7 @@ class RelyingPartyTests(TestCase):
             self.openid_req, self.openid_resp,
             use_pape=pape.AUTH_MULTI_FACTOR_PHYSICAL)
 
-        query = parse_qs(response.request['QUERY_STRING'])
+        query = urllib.parse.parse_qs(response.request['QUERY_STRING'])
         self.assertTrue('openid.pape.auth_policies' in query)
         self.assertEqual(
             query['openid.pape.auth_policies'], [preferred_auth])
