@@ -1,14 +1,11 @@
 
-This is a fork of https://launchpad.net/django-openid-auth. It has the following differences from upstream:
+This was a fork of https://launchpad.net/django-openid-auth. It has the following differences from upstream with the biggest difference being:
 
 * https://github.com/edx/django-openid-auth/pull/1.
 
+However, [https://github.com/edx/|edx] archived the project and it seems this is now the most active project, as it's a dependency for [https://www.libravatar.org|Libravatar].
 
-To bring in the latest changes:
-1. Import commits from the bazaar repo to the `upstream` branch of this repo using https://design.canonical.com/2015/01/converting-projects-between-git-and-bazaar/.
-2. Merge them into master.
-
-
+Happy to accept MRs/PRs if you find anything that isn't working.
 
 = Django OpenID Authentication Support =
 
