@@ -3,7 +3,7 @@ This was a fork of https://launchpad.net/django-openid-auth. It has the followin
 
 * https://github.com/edx/django-openid-auth/pull/1.
 
-However, [edx|https://github.com/edx/] archived the project and it seems this is now the most active project, as it's a dependency for [https://www.libravatar.org|Libravatar].
+However, [edx](https://github.com/edx/) archived the project and it seems this is now the most active project, as it's a dependency for [Libravatar](https://www.libravatar.org).
 
 Happy to accept MRs/PRs if you find anything that isn't working.
 
